@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Каталог - Динамическая загрузка{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-3">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-funnel"></i> Фильтры</h5>
+            </div>
+            <div class="card-body">
+                <form id="api-filter-form">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Категория</label>
+                        <select id="category-filter" class="form-select">
+                            <option value="">Все категории</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Поиск</label>
+                        <input type="text" id="search-input" class="form-control" placeholder="Название товара...">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100">
+                        <i class="bi bi-search"></i> Найти
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-9">
+        <h2 class="mb-3">Каталог товаров (динамическая загрузка)</h2>
+        <div id="api-products-container"></div>
+    </div>
+</div>
+{% endblock %}

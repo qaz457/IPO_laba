@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}Об авторе{% endblock %}
+
+{% block content %}
+    <h1>Об авторе</h1>
+    <div style="background: white; padding: 30px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+        <p style="font-size: 18px;"><strong>Лабораторная работа выполнена:</strong> Рудем Андреем Сергеевичем</p>
+        <p style="font-size: 18px;"><strong>Группа:</strong> 89</p>
+        <p style="font-size: 18px;"><strong>Курс:</strong> 2</p>
+    </div>
+    <p style="text-align: center; margin-top: 20px;">
+        <a href="{% url 'base' %}" class="btn btn-secondary">🏠 На главную</a>
+    </p>
+{% endblock %}

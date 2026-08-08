@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block title %}Вход — Знаем Играем{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-7 col-lg-5">
+
+      {# ── Шапка ── #}
+      <div class="text-center mb-4">
+        <span style="font-size:2.8rem; filter: drop-shadow(0 0 14px rgba(124,106,247,.6));">🎲</span>
+        <h1 class="h4 fw-bold mt-2 mb-0">Знаем Играем</h1>
+        <p class="text-muted small mt-1">Войдите, чтобы продолжить</p>
+      </div>
+
+      {# ── Карточка ── #}
+      <div class="card border-0 shadow-lg" style="background:#1e2333; border-radius:16px;">
+        <div class="card-body p-4">
+
+          <h2 class="h5 fw-bold mb-4">🔑 Вход в аккаунт</h2>
+
+          {# Ошибки #}
+          {% if form.non_field_errors %}
+            <div class="alert alert-danger rounded-3 py-2 px-3 mb-3" style="font-size:.88rem;">
+              {% for error in form.non_field_errors %}{{ error }}{% endfor %}
+            </div>
+          {% endif %}
+
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ next }}">
+
+            {# Логин #}
+            <div class="mb-3">
+              <label class="form-label small fw-semibold text-secondary text-uppercase" style="letter-spacing:.05em; font-size:.75rem;">
+                Имя пользователя
+              </label>
+              <input
+                type="text"
+                name="username"
+                class="form-control {% if form.username.errors %}is-invalid{% endif %}"
+                value="{{ form.username.value|default:'' }}"
+                placeholder="Ваш логин"
+                autocomplete="username"
+                autofocus
+                style="background:#141824; border-color:#2a3045; color:#e8eaf0; border-radius:10px; padding:.7rem 1rem;"
+              >
+              {% for e in form.username.errors %}
+                <div class="invalid-feedback">{{ e }}</div>
+              {% endfor %}
+            </div>
+
+            {# Пароль #}
+            <div class="mb-1">
+              <label class="form-label small fw-semibold text-secondary text-uppercase" style="letter-spacing:.05em; font-size:.75rem;">
+                Пароль
+              </label>
+              <input
+                type="password"
+                name="password"
+                class="form-control {% if form.password.errors %}is-invalid{% endif %}"
+                placeholder="••••••••"
+                autocomplete="current-password"
+                style="background:#141824; border-color:#2a3045; color:#e8eaf0; border-radius:10px; padding:.7rem 1rem;"
+              >
+              {% for e in form.password.errors %}
+                <div class="invalid-feedback">{{ e }}</div>
+              {% endfor %}
+            </div>
+
+            <div class="text-end mb-4">
+              <a href="{% url 'password_reset' %}" class="small" style="color:#7c6af7; text-decoration:none;">Забыли пароль?</a>
+            </div>
+
+            <button type="submit" class="btn w-100 fw-bold py-2" style="background:#7c6af7; color:#fff; border-radius:10px; font-size:1rem; letter-spacing:.01em; transition: background .18s, transform .1s;">
+              Войти →
+            </button>
+          </form>
+
+          <hr style="border-color:#2a3045; margin: 1.5rem 0;">
+
+          <p class="text-center text-muted small mb-0">
+            Ещё нет аккаунта?
+            <a href="{% url 'register' %}" style="color:#7c6af7; font-weight:600; text-decoration:none;">Зарегистрироваться</a>
+          </p>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .form-control:focus {
+    background: #141824 !important;
+    border-color: #7c6af7 !important;
+    box-shadow: 0 0 0 3px rgba(124,106,247,.2) !important;
+    color: #e8eaf0 !important;
+  }
+  .form-control::placeholder { color: #4a5270; }
+  .btn:hover { background: #6254e0 !important; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+</style>
+{% endblock %}

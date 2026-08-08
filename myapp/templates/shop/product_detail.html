@@ -1,0 +1,204 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} - Знаем Играем{% endblock %}
+
+{% block content %}
+<!-- Хлебные крошки -->
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'base' %}">Главная</a></li>
+        <li class="breadcrumb-item"><a href="{% url 'catalog' %}">Каталог</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ product.name }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <!-- Левая колонка - фото товара -->
+    <div class="col-md-6 mb-4">
+        <div class="card shadow-sm">
+            {% if product.image %}
+                <img src="/static/{{ product.image }}" class="card-img-top" alt="{{ product.name }}" style="max-height: 500px; object-fit: contain;">
+            {% else %}
+                <div class="text-center p-5 bg-light">
+                    <i class="bi bi-image display-1 text-muted"></i>
+                    <p class="text-muted mt-2">Изображение отсутствует</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Правая колонка - информация о товаре -->
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h1 class="card-title h2">{{ product.name }}</h1>
+                
+                <div class="mb-3">
+                    <span class="badge bg-secondary">{{ product.category.name }}</span>
+                    <span class="badge bg-info">{{ product.manufacturer.name }}</span>
+                </div>
+                
+                <div class="mb-3">
+                    <span class="display-4 text-primary fw-bold">{{ product.price }} руб.</span>
+                </div>
+                
+                <div class="mb-3">
+                    <h5>Описание:</h5>
+                    <p class="text-muted">{{ product.description|linebreaks }}</p>
+                </div>
+                
+                <div class="mb-3">
+                    <h5>Характеристики:</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Производитель:</strong> {{ product.manufacturer.name }}</li>
+                        <li><strong>Страна:</strong> {{ product.manufacturer.country }}</li>
+                        <li><strong>Категория:</strong> {{ product.category.name }}</li>
+                        <li>
+                            <strong>Наличие:</strong>
+                            {% if product.stock > 0 %}
+                                <span class="text-success">
+                                    <i class="bi bi-check-circle"></i> В наличии ({{ product.stock }} шт.)
+                                </span>
+                            {% else %}
+                                <span class="text-danger">
+                                    <i class="bi bi-x-circle"></i> Нет в наличии
+                                </span>
+                            {% endif %}
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Кнопка добавления в корзину -->
+                {% if product.stock > 0 %}
+                    <div class="d-grid gap-2 mb-3">
+                        <div class="input-group mb-2">
+                            <label class="input-group-text" for="quantity">Количество</label>
+                            <input type="number" id="quantity" class="form-control" value="1" min="1" max="{{ product.stock }}">
+                        </div>
+                        <button class="btn btn-primary btn-lg add-to-cart" data-product-id="{{ product.id }}">
+                            <i class="bi bi-cart-plus"></i> Добавить в корзину
+                        </button>
+                    </div>
+                {% else %}
+                    <div class="alert alert-danger text-center">
+                        <i class="bi bi-exclamation-triangle"></i> Товара нет в наличии
+                    </div>
+                {% endif %}
+                
+                <hr>
+                
+                <div class="d-flex justify-content-between">
+                    <a href="{% url 'catalog' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Назад в каталог
+                    </a>
+                    <a href="{% url 'cart_view' %}" class="btn btn-outline-primary">
+                        <i class="bi bi-cart"></i> Перейти в корзину
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Похожие товары -->
+{% if related_products %}
+<div class="mt-5">
+    <h3 class="mb-4">Похожие товары</h3>
+    <div class="row g-4">
+        {% for related in related_products %}
+        <div class="col-md-3 col-sm-6">
+            <div class="card h-100 shadow-sm">
+                {% if related.image %}
+                    <img src="{{ related.image.url }}" class="card-img-top" alt="{{ related.name }}" style="height: 150px; object-fit: cover;">
+                {% else %}
+                    <div class="text-center p-3 bg-light">
+                        <i class="bi bi-image display-6 text-muted"></i>
+                    </div>
+                {% endif %}
+                <div class="card-body">
+                    <h6 class="card-title">{{ related.name }}</h6>
+                    <p class="card-text text-primary fw-bold">{{ related.price }} руб.</p>
+                    <a href="{% url 'item' pk=related.id %}" class="btn btn-sm btn-outline-primary w-100">Подробнее</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function getCookie(name) {
+        let cookieValue = null;
+        if (document.cookie && document.cookie !== '') {
+            const cookies = document.cookie.split(';');
+            for (let i = 0; i < cookies.length; i++) {
+                const cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+    
+    const csrftoken = getCookie('csrftoken');
+    
+    document.querySelector('.add-to-cart')?.addEventListener('click', function() {
+        const productId = this.dataset.productId;
+        const quantity = document.getElementById('quantity')?.value || 1;
+        
+        fetch(`/cart/add/${productId}/?quantity=${quantity}`, {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest'
+            }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                showNotification(data.message, 'success');
+                // Обновляем счетчик корзины
+                updateCartCount();
+            } else {
+                showNotification(data.message || 'Ошибка при добавлении', 'danger');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            showNotification('Ошибка сервера', 'danger');
+        });
+    });
+    
+    function showNotification(message, type) {
+        const alert = `
+            <div class="alert alert-${type} alert-dismissible fade show position-fixed top-0 end-0 m-3" style="z-index: 9999; min-width: 300px;" role="alert">
+                <i class="bi ${type === 'success' ? 'bi-check-circle' : 'bi-exclamation-triangle'}"></i> ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        `;
+        document.body.insertAdjacentHTML('beforeend', alert);
+        setTimeout(() => {
+            const alertDiv = document.querySelector('.alert');
+            if (alertDiv) alertDiv.remove();
+        }, 3000);
+    }
+    
+    function updateCartCount() {
+        fetch('/cart/count/')
+            .then(response => response.json())
+            .then(data => {
+                const cartBadge = document.querySelector('.cart-badge');
+                if (cartBadge && data.count > 0) {
+                    cartBadge.textContent = data.count;
+                    cartBadge.style.display = 'inline';
+                }
+            })
+            .catch(error => console.error('Error:', error));
+    }
+</script>
+{% endblock %}

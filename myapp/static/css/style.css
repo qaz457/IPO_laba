@@ -1,0 +1,175 @@
+/* static/css/style.css */
+
+/* Общие стили */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Карточки товаров */
+.card {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.card-img-top {
+    transition: transform 0.3s;
+    overflow: hidden;
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.05);
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.product-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Стили для корзины */
+.cart-badge {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+}
+
+/* Кастомные стили для форм */
+input:focus, select:focus, textarea:focus {
+    border-color: #2E7D32;
+    box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.25);
+}
+
+/* Hero секция */
+.hero-section {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 15px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .display-4 {
+        font-size: 2rem;
+    }
+}
+
+/* Стили для уведомлений */
+.toast-notification {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+/* Стили для пагинации */
+.pagination .page-link {
+    color: #2E7D32;
+}
+
+.pagination .active .page-link {
+    background-color: #2E7D32;
+    border-color: #2E7D32;
+}
+
+/* Стили для хлебных крошек */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+}
+
+/* Стили для корзины */
+.cart-item-image {
+    transition: transform 0.2s;
+}
+
+.cart-item-image:hover {
+    transform: scale(1.05);
+}
+
+/* Анимация для пустой корзины */
+.empty-cart-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Стили для карточек */
+.card {
+    border: none;
+    transition: box-shadow 0.2s;
+}
+
+.card:hover {
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* Стили для количества товара */
+.quantity-input:focus {
+    box-shadow: none;
+    border-color: #0d6efd;
+}
+
+.btn-quantity-minus, .btn-quantity-plus {
+    padding: 0.375rem 0.75rem;
+}
+
+/* Адаптивность для корзины */
+@media (max-width: 768px) {
+    .cart-item .row > div {
+        margin-bottom: 10px;
+    }
+
+    .cart-item .text-end {
+        text-align: left !important;
+    }
+
+    .btn-quantity-minus, .btn-quantity-plus {
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* Стили для уведомлений */
+.alert {
+    z-index: 9999;
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

@@ -1,0 +1,1024 @@
+[
+{
+  "model": "myapp.productcategory",
+  "pk": 21,
+  "fields": {
+    "name": "Стратегии",
+    "description": "Игры, требующие продуманного планирования и тактики."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 22,
+  "fields": {
+    "name": "Семейные",
+    "description": "Игры для всех возрастов, с простыми правилами."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 23,
+  "fields": {
+    "name": "Для вечеринок",
+    "description": "Игры, в которых главное — общение и веселье."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 24,
+  "fields": {
+    "name": "Детские",
+    "description": "Развивающие и развлекательные игры для самых маленьких."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 25,
+  "fields": {
+    "name": "Карточные",
+    "description": "Игры, в которых основным компонентом являются карты."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 26,
+  "fields": {
+    "name": "Кооперативные",
+    "description": "Игроки объединяются для победы над самой игрой."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 27,
+  "fields": {
+    "name": "Головоломки",
+    "description": "Игры на логику и пространственное мышление."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 28,
+  "fields": {
+    "name": "Варгеймы",
+    "description": "Игры, симулирующие военные действия или противостояния."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 29,
+  "fields": {
+    "name": "Экономические",
+    "description": "Игры про управление ресурсами и финансами."
+  }
+},
+{
+  "model": "myapp.productcategory",
+  "pk": 30,
+  "fields": {
+    "name": "Приключения",
+    "description": "Игры с сюжетом и исследованием мира."
+  }
+},
+{
+  "model": "myapp.manufacturer",
+  "pk": 17,
+  "fields": {
+    "name": "Hasbro",
+    "country": "США",
+    "description": "Крупнейший в мире производитель игрушек и настольных игр."
+  }
+},
+{
+  "model": "myapp.manufacturer",
+  "pk": 18,
+  "fields": {
+    "name": "Hobby World",
+    "country": "Россия",
+    "description": "Ведущий издатель и локализатор настольных игр в России."
+  }
+},
+{
+  "model": "myapp.manufacturer",
+  "pk": 19,
+  "fields": {
+    "name": "Asmodee",
+    "country": "Франция",
+    "description": "Мировой лидер в издании и дистрибуции настольных игр."
+  }
+},
+{
+  "model": "myapp.manufacturer",
+  "pk": 20,
+  "fields": {
+    "name": "Zvezda",
+    "country": "Россия",
+    "description": "Известный производитель сборных моделей и настольных игр."
+  }
+},
+{
+  "model": "myapp.manufacturer",
+  "pk": 21,
+  "fields": {
+    "name": "GaGa Games",
+    "country": "Россия",
+    "description": "Издательство, специализирующееся на веселых и семейных играх."
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 1,
+  "fields": {
+    "name": "7 Wonders",
+    "description": "Карточная стратегия за 30 минут.",
+    "image": "images/mg_2308.png",
+    "price": "94.01",
+    "stock": 5,
+    "category": 21,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 2,
+  "fields": {
+    "name": "Марш Муравьёв",
+    "description": "Муравьиная стратегия: эволюция, битвы, обновлённое издание",
+    "image": "images/Bez-imeni_2.png",
+    "price": "86.10",
+    "stock": 2,
+    "category": 22,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 3,
+  "fields": {
+    "name": "Каркассон",
+    "description": "Легендарная игра про средневековье.",
+    "image": "images/carcassonne_2022_00.png",
+    "price": "86.10",
+    "stock": 7,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 4,
+  "fields": {
+    "name": "Кодовые имена",
+    "description": "Игра для компании на ассоциации.",
+    "image": "images/7bbdcc41354427ba22126132bafb824a.jpg",
+    "price": "34.95",
+    "stock": 15,
+    "category": 23,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 5,
+  "fields": {
+    "name": "Имаджинариум",
+    "description": "Скидка! Игра в ассоциации с красочными картами.",
+    "image": "images/imaginarium-_1_.png",
+    "price": "40.29",
+    "stock": 12,
+    "category": 23,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 6,
+  "fields": {
+    "name": "Манчкин",
+    "description": "Пародийная карточная RPG.",
+    "image": "images/Munchkin00.jpg",
+    "price": "38.70",
+    "stock": 8,
+    "category": 25,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 7,
+  "fields": {
+    "name": "Бэнг!",
+    "description": "Карточная игра про Дикий Запад.",
+    "image": "images/bang_box_100-1200x800.jpg",
+    "price": "25.50",
+    "stock": 20,
+    "category": 25,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 8,
+  "fields": {
+    "name": "D&D Стартовый набор",
+    "description": "Предзаказ. Начните свое приключение.",
+    "image": "images/DnD_starter-set_box_3D-roznica-1024x1024-wm.jpg",
+    "price": "70.00",
+    "stock": 3,
+    "category": 29,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 9,
+  "fields": {
+    "name": "Колонизаторы",
+    "description": "Классическая экономическая стратегия.",
+    "image": "images/catan_card_game_00-1200x800.jpg",
+    "price": "58.30",
+    "stock": 6,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 10,
+  "fields": {
+    "name": "Монополия",
+    "description": "Самая известная экономическая игра.",
+    "image": "images/3ff7d3b318571f45f04bb2accb2f5948.png",
+    "price": "45.00",
+    "stock": 25,
+    "category": 29,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 11,
+  "fields": {
+    "name": "Активити",
+    "description": "Игра на объяснение слов.",
+    "image": "images/d39194108082l.jpg",
+    "price": "52.90",
+    "stock": 11,
+    "category": 23,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 12,
+  "fields": {
+    "name": "Дженга",
+    "description": "Игра на ловкость рук.",
+    "image": "images/Czar_Bashnya_Mini-480x480.jpg",
+    "price": "22.40",
+    "stock": 30,
+    "category": 22,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 13,
+  "fields": {
+    "name": "UNO",
+    "description": "Быстрая карточная игра.",
+    "image": "images/385706_1.jpg",
+    "price": "15.90",
+    "stock": 100,
+    "category": 25,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 14,
+  "fields": {
+    "name": "Скрабл",
+    "description": "Игра в слова.",
+    "image": "images/scrabble_1.jpg",
+    "price": "65.80",
+    "stock": 9,
+    "category": 22,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 15,
+  "fields": {
+    "name": "Шакал",
+    "description": "Стратегия про пиратов и сокровища.",
+    "image": "images/BVVca3Ql3VLWaQBx7aYkFfy97B08HeIu6gFszWjNBD4.jpeg",
+    "price": "47.50",
+    "stock": 4,
+    "category": 21,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 16,
+  "fields": {
+    "name": "Эволюция",
+    "description": "Развивайте своих существ.",
+    "image": "images/IMG_6615-1024x1024-wm.jpg",
+    "price": "55.20",
+    "stock": 13,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 17,
+  "fields": {
+    "name": "Свинтус",
+    "description": "Веселая карточная игра.",
+    "image": "images/svunprav00-1200x800.jpg",
+    "price": "20.10",
+    "stock": 22,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 18,
+  "fields": {
+    "name": "Делиссимо",
+    "description": "Детская игра про пиццу.",
+    "image": "images/large-delissimo.png",
+    "price": "39.90",
+    "stock": 17,
+    "category": 24,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 19,
+  "fields": {
+    "name": "Лабиринт",
+    "description": "Игра-головоломка с движущимися стенами.",
+    "image": "images/g_Hahk2owurYNXnvBzH5uhZSOMlyC2HN1ljMfY8u-pQ.jpeg",
+    "price": "32.30",
+    "stock": 16,
+    "category": 27,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 20,
+  "fields": {
+    "name": "Морской бой",
+    "description": "Классическая игра на бумаге в коробке.",
+    "image": "images/01148-2.jpg",
+    "price": "18.00",
+    "stock": 27,
+    "category": 28,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 21,
+  "fields": {
+    "name": "Пандемия",
+    "description": "Кооперативная игра про спасение мира.",
+    "image": "images/Pandemic_2019-1024x1024-wm.jpg",
+    "price": "75.40",
+    "stock": 5,
+    "category": 26,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 22,
+  "fields": {
+    "name": "Ужас Аркхэма",
+    "description": "Сложная кооперативная игра по Лавкрафту.",
+    "image": "images/JKI_UjasArkhama-1200x800.jpg",
+    "price": "110.00",
+    "stock": 2,
+    "category": 29,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 23,
+  "fields": {
+    "name": "Взрывные котята",
+    "description": "Русская рулетка для вечеринок.",
+    "image": "images/vrivnije-kotjata-00.jpg",
+    "price": "29.90",
+    "stock": 14,
+    "category": 23,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 24,
+  "fields": {
+    "name": "Зомби в доме",
+    "description": "Кооперативная игра про зомби.",
+    "image": "images/Zomby_V_Dome-1024x1024-wm.jpg",
+    "price": "42.50",
+    "stock": 19,
+    "category": 26,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 25,
+  "fields": {
+    "name": "Сумерки Империи",
+    "description": "Эпичная стратегия на весь день.",
+    "image": "images/Sumerki_Imperii00-1200x800.jpg",
+    "price": "200.00",
+    "stock": 1,
+    "category": 21,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 26,
+  "fields": {
+    "name": "Подземелье",
+    "description": "Карточная игра про героев и монстров.",
+    "image": "images/Dungeons_1-1024x1024-wm.jpg",
+    "price": "33.80",
+    "stock": 17,
+    "category": 25,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 27,
+  "fields": {
+    "name": "Кортекс",
+    "description": "Битва на скорость мышления.",
+    "image": "images/igroved_cortex_01.jpg",
+    "price": "27.60",
+    "stock": 21,
+    "category": 24,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 28,
+  "fields": {
+    "name": "Спящие королевы",
+    "description": "Детская стратегия про королей и queens.",
+    "image": "images/igroved_sleeping-queens_01.jpg",
+    "price": "24.90",
+    "stock": 23,
+    "category": 24,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 29,
+  "fields": {
+    "name": "Диксит",
+    "description": "Игра на ассоциации по картинкам.",
+    "image": "images/Dixit-1024x1024-wm.jpg",
+    "price": "48.90",
+    "stock": 10,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 30,
+  "fields": {
+    "name": "Цитадели",
+    "description": "Карточная игра про строительство города.",
+    "image": "images/citadels_classic_00-1024x1024-wm.jpg",
+    "price": "28.40",
+    "stock": 31,
+    "category": 21,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 31,
+  "fields": {
+    "name": "Билет на поезд: Европа",
+    "description": "Самостоятельная версия хита.",
+    "image": "images/Ticket-to-Ride_Europe00-1200x800-wm.jpg",
+    "price": "92.50",
+    "stock": 4,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 32,
+  "fields": {
+    "name": "Медвед",
+    "description": "Простая и веселая карточная игра.",
+    "image": "images/medved.jpg",
+    "price": "21.90",
+    "stock": 26,
+    "category": 25,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 33,
+  "fields": {
+    "name": "Халли Галли",
+    "description": "Детская игра на реакцию.",
+    "image": "images/igroved_halli-galli_01.jpg",
+    "price": "23.70",
+    "stock": 24,
+    "category": 24,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 34,
+  "fields": {
+    "name": "Коварный волк",
+    "description": "Игра в мафию в современном формате.",
+    "image": "images/kG9NLio9WHbNsfOkLuKxLKMtdfV5xyot7oh_9ugBP_s.jpeg",
+    "price": "35.60",
+    "stock": 28,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 35,
+  "fields": {
+    "name": "Пуньк!",
+    "description": "Мягкое одеяло, тёплая кровать и целая орава пушистых непосед.",
+    "image": "images/punk-00-1000x416-wm.jpg",
+    "price": "92.00",
+    "stock": 10,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 36,
+  "fields": {
+    "name": "Марш Муравьёв",
+    "description": "Муравьиная стратегия: эволюция, битвы, обновлённое издание",
+    "image": "images/Bez-imeni_2.png",
+    "price": "86.10",
+    "stock": 2,
+    "category": 22,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 37,
+  "fields": {
+    "name": "Каркассон",
+    "description": "Легендарная игра про средневековье.",
+    "image": "images/carcassonne_2022_00.png",
+    "price": "86.10",
+    "stock": 7,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 38,
+  "fields": {
+    "name": "Кодовые имена",
+    "description": "Игра для компании на ассоциации.",
+    "image": "images/7bbdcc41354427ba22126132bafb824a.jpg",
+    "price": "34.95",
+    "stock": 15,
+    "category": 23,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 39,
+  "fields": {
+    "name": "Имаджинариум",
+    "description": "Скидка! Игра в ассоциации с красочными картами.",
+    "image": "images/imaginarium-_1_.png",
+    "price": "40.29",
+    "stock": 12,
+    "category": 23,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 40,
+  "fields": {
+    "name": "Манчкин",
+    "description": "Пародийная карточная RPG.",
+    "image": "images/Munchkin00.jpg",
+    "price": "38.70",
+    "stock": 8,
+    "category": 25,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 41,
+  "fields": {
+    "name": "Бэнг!",
+    "description": "Карточная игра про Дикий Запад.",
+    "image": "images/bang_box_100-1200x800.jpg",
+    "price": "25.50",
+    "stock": 20,
+    "category": 25,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 42,
+  "fields": {
+    "name": "D&D Стартовый набор",
+    "description": "Предзаказ. Начните свое приключение.",
+    "image": "images/DnD_starter-set_box_3D-roznica-1024x1024-wm.jpg",
+    "price": "70.00",
+    "stock": 3,
+    "category": 29,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 43,
+  "fields": {
+    "name": "Колонизаторы",
+    "description": "Классическая экономическая стратегия.",
+    "image": "images/catan_card_game_00-1200x800.jpg",
+    "price": "58.30",
+    "stock": 6,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 44,
+  "fields": {
+    "name": "Монополия",
+    "description": "Самая известная экономическая игра.",
+    "image": "images/3ff7d3b318571f45f04bb2accb2f5948.png",
+    "price": "45.00",
+    "stock": 25,
+    "category": 29,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 45,
+  "fields": {
+    "name": "Активити",
+    "description": "Игра на объяснение слов.",
+    "image": "images/d39194108082l.jpg",
+    "price": "52.90",
+    "stock": 11,
+    "category": 23,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 46,
+  "fields": {
+    "name": "Дженга",
+    "description": "Игра на ловкость рук.",
+    "image": "images/Czar_Bashnya_Mini-480x480.jpg",
+    "price": "22.40",
+    "stock": 30,
+    "category": 22,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 47,
+  "fields": {
+    "name": "UNO",
+    "description": "Быстрая карточная игра.",
+    "image": "images/385706_1.jpg",
+    "price": "15.90",
+    "stock": 100,
+    "category": 25,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 48,
+  "fields": {
+    "name": "Скрабл",
+    "description": "Игра в слова.",
+    "image": "images/scrabble_1.jpg",
+    "price": "65.80",
+    "stock": 9,
+    "category": 22,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 49,
+  "fields": {
+    "name": "Шакал",
+    "description": "Стратегия про пиратов и сокровища.",
+    "image": "images/BVVca3Ql3VLWaQBx7aYkFfy97B08HeIu6gFszWjNBD4.jpeg",
+    "price": "47.50",
+    "stock": 4,
+    "category": 21,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 50,
+  "fields": {
+    "name": "Эволюция",
+    "description": "Развивайте своих существ.",
+    "image": "images/IMG_6615-1024x1024-wm.jpg",
+    "price": "55.20",
+    "stock": 13,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 51,
+  "fields": {
+    "name": "Свинтус",
+    "description": "Веселая карточная игра.",
+    "image": "images/svunprav00-1200x800.jpg",
+    "price": "20.10",
+    "stock": 22,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 52,
+  "fields": {
+    "name": "Делиссимо",
+    "description": "Детская игра про пиццу.",
+    "image": "images/large-delissimo.png",
+    "price": "39.90",
+    "stock": 17,
+    "category": 24,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 53,
+  "fields": {
+    "name": "Лабиринт",
+    "description": "Игра-головоломка с движущимися стенами.",
+    "image": "images/g_Hahk2owurYNXnvBzH5uhZSOMlyC2HN1ljMfY8u-pQ.jpeg",
+    "price": "32.30",
+    "stock": 16,
+    "category": 27,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 54,
+  "fields": {
+    "name": "Морской бой",
+    "description": "Классическая игра на бумаге в коробке.",
+    "image": "images/01148-2.jpg",
+    "price": "18.00",
+    "stock": 27,
+    "category": 28,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 55,
+  "fields": {
+    "name": "Пандемия",
+    "description": "Кооперативная игра про спасение мира.",
+    "image": "images/Pandemic_2019-1024x1024-wm.jpg",
+    "price": "75.40",
+    "stock": 5,
+    "category": 26,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 56,
+  "fields": {
+    "name": "Ужас Аркхэма",
+    "description": "Сложная кооперативная игра по Лавкрафту.",
+    "image": "images/JKI_UjasArkhama-1200x800.jpg",
+    "price": "110.00",
+    "stock": 2,
+    "category": 29,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 57,
+  "fields": {
+    "name": "Взрывные котята",
+    "description": "Русская рулетка для вечеринок.",
+    "image": "images/vrivnije-kotjata-00.jpg",
+    "price": "29.90",
+    "stock": 14,
+    "category": 23,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 58,
+  "fields": {
+    "name": "Зомби в доме",
+    "description": "Кооперативная игра про зомби.",
+    "image": "images/Zomby_V_Dome-1024x1024-wm.jpg",
+    "price": "42.50",
+    "stock": 19,
+    "category": 26,
+    "manufacturer": 20
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 59,
+  "fields": {
+    "name": "Сумерки Империи",
+    "description": "Эпичная стратегия на весь день.",
+    "image": "images/Sumerki_Imperii00-1200x800.jpg",
+    "price": "200.00",
+    "stock": 1,
+    "category": 21,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 60,
+  "fields": {
+    "name": "Подземелье",
+    "description": "Карточная игра про героев и монстров.",
+    "image": "images/Dungeons_1-1024x1024-wm.jpg",
+    "price": "33.80",
+    "stock": 17,
+    "category": 25,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 61,
+  "fields": {
+    "name": "Кортекс",
+    "description": "Битва на скорость мышления.",
+    "image": "images/igroved_cortex_01.jpg",
+    "price": "27.60",
+    "stock": 21,
+    "category": 24,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 62,
+  "fields": {
+    "name": "Спящие королевы",
+    "description": "Детская стратегия про королей и queens.",
+    "image": "images/igroved_sleeping-queens_01.jpg",
+    "price": "24.90",
+    "stock": 23,
+    "category": 24,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 63,
+  "fields": {
+    "name": "Диксит",
+    "description": "Игра на ассоциации по картинкам.",
+    "image": "images/Dixit-1024x1024-wm.jpg",
+    "price": "48.90",
+    "stock": 10,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 64,
+  "fields": {
+    "name": "Цитадели",
+    "description": "Карточная игра про строительство города.",
+    "image": "images/citadels_classic_00-1024x1024-wm.jpg",
+    "price": "28.40",
+    "stock": 31,
+    "category": 21,
+    "manufacturer": 19
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 65,
+  "fields": {
+    "name": "Билет на поезд: Европа",
+    "description": "Самостоятельная версия хита.",
+    "image": "images/Ticket-to-Ride_Europe00-1200x800-wm.jpg",
+    "price": "92.50",
+    "stock": 4,
+    "category": 21,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 66,
+  "fields": {
+    "name": "Медвед",
+    "description": "Простая и веселая карточная игра.",
+    "image": "images/medved.jpg",
+    "price": "21.90",
+    "stock": 26,
+    "category": 25,
+    "manufacturer": 21
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 67,
+  "fields": {
+    "name": "Халли Галли",
+    "description": "Детская игра на реакцию.",
+    "image": "images/igroved_halli-galli_01.jpg",
+    "price": "23.70",
+    "stock": 20,
+    "category": 24,
+    "manufacturer": 17
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 68,
+  "fields": {
+    "name": "Коварный волк",
+    "description": "Игра в мафию в современном формате.",
+    "image": "images/kG9NLio9WHbNsfOkLuKxLKMtdfV5xyot7oh_9ugBP_s.jpeg",
+    "price": "35.60",
+    "stock": 27,
+    "category": 23,
+    "manufacturer": 18
+  }
+},
+{
+  "model": "myapp.product",
+  "pk": 69,
+  "fields": {
+    "name": "Пуньк!",
+    "description": "Мягкое одеяло, тёплая кровать и целая орава пушистых непосед.",
+    "image": "images/punk-00-1000x416-wm.jpg",
+    "price": "92.00",
+    "stock": 9,
+    "category": 23,
+    "manufacturer": 18
+  }
+}
+]

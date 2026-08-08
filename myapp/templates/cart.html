@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Корзина - Знаем Играем{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h1 class="mb-4">
+        <i class="bi bi-cart-fill text-primary"></i> Корзина
+        {% if cart_items %}
+        <span class="badge bg-primary ms-2">{{ cart_items|length }} товаров</span>
+        {% endif %}
+    </h1>
+
+    {% if cart_items %}
+    <div class="row">
+        <div class="col-lg-8">
+            <!-- Список товаров -->
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Товары в корзине</h5>
+                </div>
+                <div class="card-body p-0">
+                    {% for item in cart_items %}
+                    <div class="cart-item p-3 {% if not forloop.last %}border-bottom{% endif %}">
+                        <div class="row align-items-center">
+                            <div class="col-md-5">
+                                <div class="d-flex align-items-center">
+                                    {% if item.product.image %}
+                                    <img src="/static/{{ item.product.image }}" alt="{{ item.product.name }}"
+                                         class="cart-item-image me-3" style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px;">
+                                    {% else %}
+                                    <div class="cart-item-placeholder me-3" style="width: 80px; height: 80px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                                        <i class="bi bi-image text-muted" style="font-size: 30px;"></i>
+                                    </div>
+                                    {% endif %}
+                                    <div>
+                                        <h6 class="mb-1">{{ item.product.name }}</h6>
+                                        <small class="text-muted">{{ item.product.category.name }}</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="text-md-center">
+                                    <span class="text-muted">Цена:</span>
+                                    <h6 class="mb-0">{{ item.product.price }} руб.</h6>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <form method="post" action="{% url 'cart_update' item.product.id %}" class="quantity-form">
+                                    {% csrf_token %}
+                                    <div class="input-group" style="max-width: 140px;">
+                                        <button type="button" class="btn btn-outline-secondary btn-quantity-minus" data-id="{{ item.product.id }}">
+                                            <i class="bi bi-dash"></i>
+                                        </button>
+                                        <input type="number" name="quantity" value="{{ item.quantity }}"
+                                               min="1" max="{{ item.product.stock }}"
+                                               class="form-control text-center quantity-input"
+                                               data-id="{{ item.product.id }}"
+                                               style="width: 50px;">
+                                        <button type="button" class="btn btn-outline-secondary btn-quantity-plus" data-id="{{ item.product.id }}">
+                                            <i class="bi bi-plus"></i>
+                                        </button>
+                                    </div>
+                                    <button type="submit" class="btn btn-sm btn-link text-primary mt-1" style="display: none;">Обновить</button>
+                                </form>
+                            </div>
+                            <div class="col-md-2">
+                                <div class="text-end">
+                                    <div class="mb-2">
+                                        <strong class="h5 text-primary">{{ item.total }} руб.</strong>
+                                    </div>
+                                    <a href="{% url 'cart_remove' item.product.id %}"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('Удалить товар из корзины?')">
+                                        <i class="bi bi-trash"></i> Удалить
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Продолжить покупки -->
+            <a href="{% url 'catalog' %}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left"></i> Продолжить покупки
+            </a>
+        </div>
+
+        <div class="col-lg-4">
+            <!-- Информация о заказе -->
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-receipt"></i> Итог заказа</h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Товаров:</span>
+                        <strong>{{ cart_items|length }} шт.</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Общая сумма:</span>
+                        <strong class="h4 text-primary">{{ total_price }} руб.</strong>
+                    </div>
+                    <hr>
+                    <div class="mb-3">
+                        <small class="text-muted">
+                            <i class="bi bi-truck"></i> Доставка рассчитывается при оформлении заказа
+                        </small>
+                    </div>
+                    <a href="{% url 'checkout' %}" class="btn btn-success btn-lg w-100">
+                        <i class="bi bi-credit-card"></i> Оформить заказ
+                    </a>
+                </div>
+            </div>
+
+            <!-- Промокод (опционально) -->
+            <div class="card shadow-sm mt-3">
+                <div class="card-body">
+                    <h6><i class="bi bi-ticket"></i> Промокод</h6>
+                    <div class="input-group">
+                        <input type="text" class="form-control" placeholder="Введите промокод" id="promo-code">
+                        <button class="btn btn-outline-primary" type="button" id="apply-promo">Применить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Пустая корзина -->
+    <div class="text-center py-5">
+        <div class="empty-cart-icon mb-4">
+            <i class="bi bi-cart-x" style="font-size: 80px; color: #ccc;"></i>
+        </div>
+        <h3 class="mb-3">Ваша корзина пуста</h3>
+        <p class="text-muted mb-4">Похоже, вы еще не выбрали ни одного товара</p>
+        <a href="{% url 'catalog' %}" class="btn btn-primary btn-lg">
+            <i class="bi bi-grid-3x3-gap-fill"></i> Перейти в каталог
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.cart-item {
+    transition: background-color 0.2s;
+}
+.cart-item:hover {
+    background-color: #f8f9fa;
+}
+.quantity-input::-webkit-inner-spin-button,
+.quantity-input::-webkit-outer-spin-button {
+    opacity: 0.5;
+}
+</style>
+
+<script>
+// Автоматическое обновление количества
+document.querySelectorAll('.quantity-input').forEach(input => {
+    input.addEventListener('change', function() {
+        this.closest('form').submit();
+    });
+});
+
+// Кнопки увеличения/уменьшения количества
+document.querySelectorAll('.btn-quantity-minus').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.dataset.id;
+        const input = document.querySelector(`.quantity-input[data-id="${id}"]`);
+        if (input && input.value > 1) {
+            input.value = parseInt(input.value) - 1;
+            input.dispatchEvent(new Event('change'));
+        }
+    });
+});
+
+document.querySelectorAll('.btn-quantity-plus').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.dataset.id;
+        const input = document.querySelector(`.quantity-input[data-id="${id}"]`);
+        const max = parseInt(input.getAttribute('max'));
+        if (input && input.value < max) {
+            input.value = parseInt(input.value) + 1;
+            input.dispatchEvent(new Event('change'));
+        } else {
+            showNotification('Достигнуто максимальное количество', 'warning');
+        }
+    });
+});
+
+// Промокод
+document.getElementById('apply-promo')?.addEventListener('click', function() {
+    const promo = document.getElementById('promo-code').value;
+    if (promo) {
+        showNotification('Промокод применен!', 'success');
+    } else {
+        showNotification('Введите промокод', 'warning');
+    }
+});
+</script>
+{% endblock %}
